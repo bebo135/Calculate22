@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>الة حاسبة </title>
+</head>
+<body >
+    <div class="form w-full  bg-white rounded-2xl shadow-xl p-8 max-w-md my-[10%] mx-[auto] ">
+        <h2 class="text-2xl font-bold text-center mb-5 text-blue-800">
+        الة حاسبة بسيطة
+      </h2>
+        <form id="form"   >
+           <div class="flex items-center gap-2 justify-between flex-row-reverse">
+             <input type="number" name="the first number:" required id="num1"  placeholder="الرقم الأول"
+            class=" w-1/3 py-2 px-3 border border-sky-200 bg-white  rounded-md text-center shadow-sm ">
+            <select  id="operation" required class=" border border-sky-200 bg-white w-18 text-lg h-12 rounded-md shadow-sm text-center">
+               
+                    <option value="add" selected>+</option>
+                    <option value="mul" >x</option>
+                    <option value="sub" >-</option>
+                    <option value="div" >/</option>
+                
+            </select>
+            <input  type="number"
+            id="num2"
+            required
+            class="w-1/3 px-3 py-2 border border-sky-200 rounded-md  text-center shadow-sm "
+            placeholder="الرقم الثاني"
+
+           </div>
+           
+        </div>
+        <button
+        onclick="Calculate(event)"
+        type="submit"
+        class="w-full bg-blue-400 hover:bg-blue-600 text-white font-bold py-2 rounded-2xl shadow-sm my-5 "
+      >
+        احسب
+      </button>
+</form>
+    <style>
+        body{
+            background-color: rgba(224, 224, 224, 0.914);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+    <script>
+        function Calculate(event){
+            const num1 = Number(document.getElementById("num1").value);
+            event.preventDefault();
+            const num2 =Number(document.getElementById("num2").value);
+            // const add =document.getElementById("add");
+            // const mul =document.getElementById("mul");
+            // const div =document.getElementById("div");
+            // const sub =document.getElementById("sub");
+           
+         const operation=document.getElementById("operation").value;
+         let result ;
+       
+      if(operation === "add"){
+        result= num1 + num2;
+      }
+      else if(operation === "sub"){
+        result= num1 - num2;
+      }
+      else if(operation === "mul"){
+        result= num1 * num2;
+      }
+       else if(operation === "div"){
+           if(num2 === 0){
+            alert("لا يمكن القسمه على صفر")
+          }
+        result= num1 / num2;
+      }
+       alert("النتيجة: " +result);
+        }
+
+    </script>
+</body>
+</html>
